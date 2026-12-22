@@ -40,6 +40,9 @@ Requiere permiso explicito para cada caso:
   rutas antes de ejecutar comandos.
 - La descripcion del frontmatter explica cuando activar la skill, no todo su procedimiento. El
   cuerpo contiene el flujo y `references/` guarda detalle cargado bajo demanda.
+- Las skills admiten activacion automatica en ambos runtimes. Activarse no autoriza acciones que
+  requieren permiso explicito.
+- Para instalar en el scope personal, seguir [docs/global-install.md](docs/global-install.md).
 - Una skill no puede depender de un agente custom. Puede aprovechar especialistas disponibles,
   pero debe incluir un fallback ejecutable por el agente principal.
 - La invocacion explicita es `/skill` en Claude Code y `$skill` en Codex. Dentro de instrucciones

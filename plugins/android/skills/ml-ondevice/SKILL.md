@@ -1,19 +1,15 @@
 ---
 name: ml-ondevice
 description: >
-  Disena integraciones ML on-device en Android: runtime, preprocesamiento,
-  fallback CPU/GPU, lifecycle y pruebas. Usar para MediaPipe, ML Kit, TFLite, ONNX, inferencia o embeddings.
+  Disena ML on-device en Android: runtime, preprocesamiento, CPU/GPU, lifecycle y pruebas.
+  Usar al integrar o elegir MediaPipe, ML Kit, TFLite u ONNX, o inferencia y embeddings
+  locales. No para entrenar modelos.
 argument-hint: "[descripcion del modelo o tarea ML]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
-  - WebFetch
-  - WebSearch
 ---
 
 # ML On-Device — Integracion de modelos ML en Android

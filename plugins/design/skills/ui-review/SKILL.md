@@ -1,19 +1,13 @@
 ---
 name: ui-review
 description: >
-  Audita interfaces Compose o web: accesibilidad, responsive, tokens, motion, formularios y estados.
-  Usar para revisar UI, diseno o accesibilidad antes de cerrar una pantalla.
+  Audita pantallas Compose o web existentes: accesibilidad, contraste, responsive, tokens,
+  motion, formularios y estados. Usar para revisar UI o UX antes de cerrar una pantalla.
 argument-hint: "[ruta o pantalla] [--stack compose|web]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(python:*)
-  - Bash(python3:*)
-  - Bash(py:*)
-  - Bash(git diff:*)
 ---
 
 # UI Review — Auditoria de interfaz con evidencia

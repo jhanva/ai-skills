@@ -1,11 +1,10 @@
 ---
 name: brainstorm
 description: >
-  Guia un proceso de diseno riguroso ANTES de escribir codigo.
-  Dialogo socratico, multiples enfoques con tradeoffs, spec escrita.
-  Usar cuando: el usuario quiere construir algo nuevo, agregar una feature no trivial, redisenar un modulo, o dice "brainstorm" o "disenar".
+  Disena antes de escribir codigo: preguntas, enfoques con tradeoffs y spec escrita. Usar
+  ante una feature no trivial, un rediseno o requisitos abiertos, o si piden brainstorm o
+  disenar. No si ya hay spec aprobada.
 argument-hint: "[descripcion del problema o feature]"
-disable-model-invocation: true
 ---
 
 # Brainstorm — Diseno antes de implementar

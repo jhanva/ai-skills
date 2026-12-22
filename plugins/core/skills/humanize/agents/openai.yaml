@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $humanize para revisar o reescribir texto que suena demasiado artificial."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

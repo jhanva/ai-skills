@@ -1,0 +1,7 @@
+interface:
+  display_name: "Image Studio"
+  short_description: "Prepara imágenes con Image Studio"
+  default_prompt: "Usa $image-studio para preparar esta imagen para impresión DTF y mostrarme una vista previa."
+
+policy:
+  allow_implicit_invocation: true

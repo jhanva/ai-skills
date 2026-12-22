@@ -1,17 +1,14 @@
 ---
 name: humanize
 description: >
-  Diagnostica y corrige patrones de texto artificial en espanol o ingles.
-  Usar para humanizar, revisar o reescribir contenido que suena generado por IA.
+  Diagnostica y corrige texto que suena generado por IA, en espanol o ingles. Usar al pedir
+  humanizar, naturalizar o quitar el tono de IA de un texto. No para traducir ni revisar
+  codigo.
 argument-hint: "[review|rewrite] [archivo o texto]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Edit
-  - Write
-  - Agent
   - Bash(wc:*)
 ---
 
@@ -27,6 +24,8 @@ Los detectores suelen capturar uniformidad de ritmo, estructura formulaica y voc
 
 - `review` o sin argumento: detectar patrones de IA, explicar por que suenan artificiales y sugerir cambios.
 - `rewrite`: devolver una reescritura completa, preservando el contenido.
+
+Editar un archivo solo si el usuario pidio reescribirlo; en cualquier otro caso usar `review`.
 
 ## FASE 1: Cargar y clasificar
 

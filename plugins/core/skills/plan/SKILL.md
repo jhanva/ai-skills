@@ -1,11 +1,10 @@
 ---
 name: plan
 description: >
-  Convierte una spec aprobada en un plan de implementacion con tareas de 2-5 minutos.
-  Codigo exacto, rutas reales, cero placeholders.
-  Usar cuando existe una spec o alcance aprobado y el usuario pide planificar la implementacion.
+  Convierte una spec o alcance aprobado en tareas pequenas con rutas reales y codigo exacto.
+  Usar cuando piden un plan de implementacion. No para explorar el diseno ni para ejecutar
+  un plan existente.
 argument-hint: "[ruta a spec.md o descripcion]"
-disable-model-invocation: true
 ---
 
 # Plan — Spec a plan de implementacion

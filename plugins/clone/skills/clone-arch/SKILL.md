@@ -1,14 +1,11 @@
 ---
 name: clone-arch
 description: >
-  Elige stack, esquema y orden de construccion del clon. Usar despues del recon
-  de la app a reconstruir.
+  Elige stack, esquema de datos y orden de construccion del clon de una app. Usar cuando ya
+  existe clone/recon.md y falta la arquitectura.
 argument-hint: "[ruta al proyecto del clon]"
-disable-model-invocation: true
 allowed-tools:
   - Read
-  - Write
-  - Edit
   - Glob
   - Grep
 ---

@@ -1,19 +1,14 @@
 ---
 name: clone-recon
 description: >
-  Desarma una app Android o Windows instalada en pantallas, flujos y features.
-  Usar para empezar a reconstruir una app.
+  Desarma una app Android o Windows instalada en pantallas, flujos, datos y features
+  observando su UI. Usar cuando el usuario quiere clonar o reconstruir una app concreta. No
+  descompila ni intercepta trafico.
 argument-hint: "[app] [android|windows] [paquete, proceso o titulo de ventana]"
-disable-model-invocation: true
 allowed-tools:
   - Read
-  - Write
-  - Edit
   - Glob
   - Grep
-  - Bash(python:*)
-  - Bash(powershell:*)
-  - Bash(adb:*)
 ---
 
 # Clone Recon — Desarmar la app original

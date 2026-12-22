@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $windows-symlink para auditar, configurar o reparar soporte de symlinks en Windows y Git."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

@@ -1,11 +1,10 @@
 ---
 name: parallel
 description: >
-  Despacha multiples subagentes simultaneos para resolver problemas independientes.
-  Solo cuando los problemas no se afectan entre si.
-  Usar cuando: hay 3+ tests fallando con causas diferentes, subsistemas rotos de forma independiente, o investigaciones que no se solapan.
+  Reparte problemas independientes entre subagentes simultaneos. Usar cuando piden trabajo
+  en paralelo o hay 3+ fallos o investigaciones sin archivos ni estado compartidos. No si
+  las tareas dependen entre si.
 argument-hint: "[descripcion de problemas o 'auto' para analizar tests]"
-disable-model-invocation: true
 ---
 
 # Parallel — Agentes paralelos para problemas independientes

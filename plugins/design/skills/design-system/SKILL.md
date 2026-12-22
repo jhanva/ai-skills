@@ -1,17 +1,14 @@
 ---
 name: design-system
 description: >
-  Define y persiste sistema visual, tokens, accesibilidad y reglas Compose o web.
-  Usar al iniciar un producto, elegir estilo o paleta, o crear un design system.
+  Define y persiste el sistema visual: estilo, paleta, tipografia, accesibilidad y reglas
+  Compose o web. Usar al iniciar un producto o UI sin MASTER.md, o al elegir estilo o
+  paleta. No para generar el theme.
 argument-hint: "[descripcion del producto] [--stack compose|web] [--mode persuadir|operar|leer|experimentar] [--page nombre]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash(python:*)
-  - Bash(python3:*)
-  - Bash(py:*)
 ---
 
 # Design System — Decidir antes de dibujar

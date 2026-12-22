@@ -2,7 +2,8 @@
 name: orchestrate
 description: >
   Coordina un manager y workers especializados con routing por riesgo, contratos de tarea,
-  resultados estructurados y escalamiento. Usar al delegar trabajo complejo o costoso.
+  resultados estructurados y escalamiento. Usar cuando el usuario pide delegar trabajo
+  complejo o costoso.
 ---
 
 # Orchestrate - Manager-worker verificable
