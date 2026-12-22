@@ -4,7 +4,7 @@
 
 Marketplace de plugins para desarrollo asistido por IA: skills, agentes y hooks que imponen flujos disciplinados (diseno antes de codear, TDD, debugging con causa raiz, verificacion con evidencia).
 
-**29 skills en 6 plugins. Un catalogo, dos runtimes: Claude Code y Codex.**
+**30 skills en 6 plugins. Un catalogo, dos runtimes: Claude Code y Codex.**
 
 [![Plugins](https://img.shields.io/badge/plugins-6-0ea5e9?style=for-the-badge)](#plugins)
 [![Skills](https://img.shields.io/badge/skills-29-84cc16?style=for-the-badge)](#skills)
@@ -76,7 +76,7 @@ Cada plugin declara una `version`. Solo recibes cambios cuando esa version sube 
 |---|---|---|---|
 | **`core`** | Cualquier proyecto. El flujo completo de desarrollo | `optimize`, `brainstorm`, `plan`, `tdd`, `debug`, `verify`, `execute`, `orchestrate`, `review`, `parallel`, `secure`, `codegraph`, `humanize` | Agentes `prompt-artist`, `reviewer`, `security-auditor`; hooks `session-context` y `block-env-access`; suite de evals |
 | **`android`** | Apps Android con Clean Architecture, Room o ML on-device | `android-arch`, `bitmap-safety`, `room-audit`, `ml-ondevice` | — |
-| **`image`** | Features de procesamiento de imagen (hashing, similitud, pipelines) | `image-algo`, `image-pipeline` | — |
+| **`image`** | Features de procesamiento de imagen (hashing, similitud, pipelines) y preparar disenos con Image Studio | `image-algo`, `image-pipeline`, `image-studio` | — |
 | **`design`** | Interfaces con criterio: sistema de diseno por modo de superficie, auditoria de UI y tokens para Jetpack Compose y web | `design-system`, `ui-review`, `ui-tokens` | Agente `ui-reviewer`; catalogo CSV (estilos, paletas con contraste validado, tipografia, guias UX con criterio WCAG y de composicion, motion, reglas por stack), buscador `search.py` y detector determinista `detect.py` con hook PostToolUse, todo sin dependencias |
 | **`repo-ops`** | Operaciones de entorno y repositorio | `git-identity`, `windows-symlink`, `browser-control` | — |
 | **`clone`** | Reconstruir apps Android o Windows para uso propio | `clone-recon`, `clone-arch`, `clone-build`, `clone-diff` | Scripts sin dependencias: captura via adb y UI Automation, diff de arbol de UI y reporte de paridad |
@@ -231,7 +231,7 @@ Los nombres de las tablas son los cortos; con el plugin instalado se invocan com
 
 **Activacion:**
 
-- **Contextual + explicita** — el runtime puede activarla cuando detecta la situacion descrita, y ademas se puede invocar a mano. Es la politica de las 29 skills.
+- **Contextual + explicita** — el runtime puede activarla cuando detecta la situacion descrita, y ademas se puede invocar a mano. Es la politica de las 30 skills.
 
 ### `core` — desarrollo general
 
@@ -266,6 +266,7 @@ Los nombres de las tablas son los cortos; con el plugin instalado se invocan com
 |---|---|---|
 | [`image-algo`](./plugins/image/skills/image-algo/SKILL.md) | Contextual + explicita | Diseno de algoritmos de imagen: hashing perceptual, similitud, clustering |
 | [`image-pipeline`](./plugins/image/skills/image-pipeline/SKILL.md) | Contextual + explicita | Arquitectura de pipelines multi-paso: stages, memoria, concurrencia, errores, cache |
+| [`image-studio`](./plugins/image/skills/image-studio/SKILL.md) | Contextual + explicita | Maneja la app Image Studio por comandos: quitar fondo, editar, semitonos DTF, vectorizar y exportar con aprobacion previa. Requiere la app 0.16.0 o superior en Windows |
 
 ### `design`
 

@@ -8,7 +8,7 @@ PLUGINS = ROOT / "plugins"
 SHARED_SKILL_PATTERNS = {
     "slash skill invocation": re.compile(
         r"(?<![$\w])/(?:brainstorm|plan|tdd|review|secure|verify|debug|execute|parallel|"
-        r"codegraph|humanize|design-system|ui-review|ui-tokens|image-algo|image-pipeline)\b"
+        r"codegraph|humanize|design-system|ui-review|ui-tokens|image-algo|image-pipeline|image-studio)\b"
     ),
     "Claude Agent tool": re.compile(r"\bAgent tool\b", re.IGNORECASE),
     "Claude subagent type": re.compile(r"\bsubagent_type\b"),
