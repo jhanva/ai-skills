@@ -1,9 +1,9 @@
 ---
 name: debug
 description: >
-  Debugging sistematico en 4 fases con investigacion de causa raiz obligatoria.
-  Prohibido adivinar soluciones o aplicar fixes sin entender el problema.
-  Usar cuando: hay un bug, error, test fallando, comportamiento inesperado, o el usuario dice "no funciona", "falla", "error", "bug", "rompio".
+  Investiga la causa raiz de un fallo antes de corregirlo. Usar ante un bug, error, stack
+  trace, test rojo, build roto o comportamiento inesperado, o si dicen no funciona, falla o
+  se rompio.
 argument-hint: "[descripcion del error o problema]"
 ---
 

@@ -1,17 +1,13 @@
 ---
 name: clone-build
 description: >
-  Construye el clon pantalla por pantalla y compara cada una con el original.
-  Usar despues de definir la arquitectura del clon.
+  Construye el clon pantalla por pantalla y compara cada una con el original. Usar cuando
+  existe clone/architecture.md y el usuario pide construir un hito o pantalla (SID).
 argument-hint: "[hito | SID]"
-disable-model-invocation: true
 allowed-tools:
   - Read
-  - Write
-  - Edit
   - Glob
   - Grep
-  - Bash
 ---
 
 # Clone Build — Pantalla por pantalla contra el original
@@ -40,6 +36,9 @@ Sin `clone/architecture.md`: detenerse y pedir `skill clone-arch`.
   falla primero.
 - **Leer resumenes, no raws.** `uitree.py summarize` sobre la captura original.
 - **Un commit por pantalla:** `build(clone): S03 ajustes`.
+
+Los commits del ciclo requieren que el usuario los haya pedido o autorizado. Sin esa
+autorizacion, dejar los cambios sin commit y reportarlo.
 
 ## Ciclo por pantalla
 

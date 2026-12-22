@@ -1,27 +1,17 @@
 ---
 name: secure
 description: >
-  Audita seguridad en proyectos locales: codigo, secretos, dependencias e infraestructura.
-  Usar ante solicitudes de vulnerabilidades o antes de un deploy; admite modos quick y full.
+  Audita seguridad de un proyecto propio o autorizado: codigo, secretos, dependencias e
+  infraestructura. Usar ante dudas de vulnerabilidades, fugas de credenciales o antes de un
+  deploy; modos quick y full.
 argument-hint: "[quick|full] [ruta al proyecto]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(python:*)
-  - Bash(python3:*)
-  - Bash(py:*)
-  - Bash(git diff:*)
-  - Bash(git log:*)
   - Bash(git ls-files:*)
-  - Bash(find:*)
   - Bash(wc:*)
   - Bash(which:*)
-  - Bash(npm audit:*)
-  - Bash(pip-audit:*)
-  - Bash(cargo audit:*)
 ---
 
 # Secure - Analisis de seguridad

@@ -1,18 +1,15 @@
 ---
 name: bitmap-safety
 description: >
-  Audita seguridad de memoria en pipelines de imagen Android: OOM, sampling, EXIF,
-  lifecycle, Main thread y Coil/Glide. Usar ante fallos de bitmap, memoria o procesamiento de imagenes.
+  Audita memoria y threading de bitmaps en Android: OOM, sampling, EXIF, lifecycle, trabajo
+  en Main y Coil/Glide. Usar ante crashes o jank al cargar o transformar imagenes. No para
+  disenar pipelines.
 argument-hint: "[ruta al proyecto Android]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
-  - Bash(git diff:*)
 ---
 
 # Bitmap Safety — Auditoria de pipelines de imagen

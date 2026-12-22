@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $room-audit para revisar Room, migraciones y seguridad de datos en Android."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

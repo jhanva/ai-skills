@@ -1,19 +1,15 @@
 ---
 name: android-arch
 description: >
-  Audita boundaries de Clean Architecture en Android/Kotlin: fugas de framework,
-  dependencias de modulos, DI y codigo muerto. Usar para revisar arquitectura o antes de refactors grandes.
+  Audita Clean Architecture en Android/Kotlin: fugas de framework, dependencias entre
+  modulos, DI y codigo muerto. Usar para revisar capas o boundaries antes de un refactor
+  grande. No para bitmaps ni Room.
 argument-hint: "[ruta al proyecto Android]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
-  - Bash(git diff:*)
-  - Bash(git log:*)
 ---
 
 # Android Arch — Validacion de boundaries de Clean Architecture

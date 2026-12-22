@@ -5,6 +5,7 @@
 __pycache__/
 *.py[cod]
 .claude/settings.local.json
+/.claude/skills/
 tmp/
 
 # Artefactos generados (no versionados)

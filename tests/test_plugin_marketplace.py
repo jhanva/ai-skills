@@ -1,5 +1,9 @@
 import json
+import os
 import re
+import stat
+import subprocess
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -25,12 +29,104 @@ def frontmatter(path: Path) -> dict:
     return fields
 
 
-def plugin_dirs() -> list[Path]:
-    return sorted(p for p in PLUGINS_DIR.iterdir() if p.is_dir())
+def is_link(path: Path) -> bool:
+    # Path.is_junction requiere Python 3.12; el CI tambien usa 3.11.
+    if path.is_symlink():
+        return True
+    tag = getattr(os.lstat(path), "st_reparse_tag", None)
+    return tag is not None and tag == getattr(stat, "IO_REPARSE_TAG_MOUNT_POINT", None)
+
+
+def is_cache_residue(directory: Path) -> bool:
+    # Solo bytecode en __pycache__. Vacios, enlaces o cualquier otro archivo siguen visibles.
+    # Los enlaces y junctions se descartan antes de enumerar: no se recorren sus destinos.
+    if is_link(directory):
+        return False
+    entries = list(directory.iterdir())
+    if not entries or any(is_link(e) for e in entries):
+        return False
+    if directory.name == "__pycache__":
+        return all(e.is_file() and e.suffix in {".pyc", ".pyo"} for e in entries)
+    return all(e.is_dir() and is_cache_residue(e) for e in entries)
+
+
+def plugin_dirs(root: Path = PLUGINS_DIR) -> list[Path]:
+    return sorted(p for p in root.iterdir() if p.is_dir() and not is_cache_residue(p))
 
 
 def skill_dirs(plugin: Path) -> list[Path]:
-    return sorted(p for p in (plugin / "skills").iterdir() if p.is_dir())
+    skills = (plugin / "skills").iterdir()
+    return sorted(p for p in skills if p.is_dir() and not is_cache_residue(p))
+
+
+class DiscoveryTests(unittest.TestCase):
+    def setUp(self) -> None:
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+
+    def make(self, *files: str, dirs: tuple[str, ...] = ()) -> None:
+        for name in files:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"")
+        for name in dirs:
+            (self.root / name).mkdir(parents=True, exist_ok=True)
+
+    def names(self, paths: list[Path]) -> list[str]:
+        return [p.name for p in paths]
+
+    def test_ignores_directories_left_only_with_python_caches(self) -> None:
+        self.make(
+            "old/scripts/__pycache__/core.cpython-310.pyc",
+            "old/tests/__pycache__/test_core.cpython-314.pyc",
+            "plugin/skills/removed/scripts/__pycache__/run.cpython-310.pyo",
+            "plugin/skills/kept/SKILL.md",
+        )
+        self.assertEqual(["plugin"], self.names(plugin_dirs(self.root)))
+        self.assertEqual(["kept"], self.names(skill_dirs(self.root / "plugin")))
+
+    def test_keeps_incomplete_plugins_and_real_content_visible(self) -> None:
+        cache = "__pycache__/core.cpython-310.pyc"
+        self.make(f"notes/{cache}", "notes/README.md")
+        self.make("source/scripts/core.py", f"source/scripts/{cache}")
+        self.make("sourceless/scripts/core.pyc")
+        self.make("foreign/scripts/__pycache__/data.json")
+        self.make(f"scaffold/scripts/{cache}", dirs=("scaffold/skills",))
+        self.make(dirs=("empty", "emptycache/__pycache__"))
+        self.assertEqual(
+            ["empty", "emptycache", "foreign", "notes", "scaffold", "source", "sourceless"],
+            self.names(plugin_dirs(self.root)),
+        )
+
+    def link(self, kind: str, link: str, target: str) -> Path:
+        path = self.root / link
+        path.parent.mkdir(parents=True, exist_ok=True)
+        if kind == "junction":
+            if os.name != "nt":
+                self.skipTest("las junctions solo existen en Windows")
+            command = ["cmd", "/c", "mklink", "/J", str(path), str(self.root / target)]
+            subprocess.run(command, check=True, capture_output=True)
+            self.addCleanup(os.rmdir, path)
+        else:
+            try:
+                path.symlink_to(self.root / target, target_is_directory=True)
+            except OSError as error:
+                self.skipTest(f"sin permiso para crear enlaces simbolicos: {error}")
+        return path
+
+    def test_links_are_never_residue_nor_traversed(self) -> None:
+        # El destino solo tiene caches: seguir el enlace lo ocultaria.
+        self.make("target/scripts/__pycache__/core.cpython-310.pyc")
+        for kind in ("symlink", "junction"):
+            with self.subTest(kind=kind):
+                root_link = self.link(kind, f"{kind}/root/linked", "target")
+                self.link(kind, f"{kind}/nested/plugin/scripts/linked", "target")
+                self.link(kind, f"{kind}/cycle/plugin/scripts/loop", f"{kind}/cycle/plugin")
+                self.assertFalse(is_cache_residue(root_link))
+                for case, expected in (("root", "linked"), ("nested", "plugin"), ("cycle", "plugin")):
+                    found = plugin_dirs(self.root / kind / case)
+                    self.assertEqual([expected], self.names(found), case)
 
 
 class MarketplaceTests(unittest.TestCase):

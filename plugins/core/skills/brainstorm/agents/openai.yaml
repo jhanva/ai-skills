@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $brainstorm para explorar enfoques y cerrar una spec antes de escribir código."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

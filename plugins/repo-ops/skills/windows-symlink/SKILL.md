@@ -1,16 +1,13 @@
 ---
 name: windows-symlink
 description: >
-  Audita, habilita y repara soporte de symlinks en Windows para repos Git.
-  Valida Developer Mode, permisos de administrador, core.symlinks, creacion
-  real de symlinks, y recupera checkouts donde Git dejo links como archivos
-  planos. Modos: audit, setup, repair.
-disable-model-invocation: true
+  Audita, habilita y repara symlinks de Git en Windows: Developer Mode, core.symlinks y
+  links que quedaron como archivos de texto. Usar ante fallos de symlinks en Windows. Audita
+  por defecto.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash
 ---
 
 # Windows Symlink — Soporte de symlinks en Windows
@@ -23,6 +20,10 @@ allowed-tools:
 - `audit` es read-only.
 - `setup` puede modificar config global de Git y, si el usuario lo autoriza y la sesion es elevada, settings del sistema fuera del workspace. Explica siempre que vas a tocar antes de hacerlo.
 - `repair` puede requerir re-clonar o re-checkout del repo. Si el repo no esta limpio, detente antes de proponer acciones destructivas.
+
+La activacion automatica siempre arranca en `audit`. Solo pasar a `setup` o `repair` si el
+usuario pidio cambiar el entorno o el checkout; un re-checkout o `git reset --hard` requiere
+confirmacion explicita.
 
 ## Objetivo
 

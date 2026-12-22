@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $parallel para dividir investigación o fixes independientes en paralelo."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

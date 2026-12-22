@@ -1,8 +1,9 @@
 ---
 name: codegraph
 description: >
-  Construye y consulta un grafo persistente de codigo, SQL, docs y configuracion.
-  Usar para mapear arquitectura, dependencias, flujos o proyectos que ya tienen codegraph-out.
+  Construye y consulta un grafo persistente de codigo, SQL, docs y configuracion. Usar para
+  mapear arquitectura, dependencias o rutas entre componentes, o en proyectos con
+  codegraph-out. No para buscar un simbolo o texto puntual.
 argument-hint: "[build|query|path|explain|label] [ruta] [pregunta]"
 allowed-tools:
   - Read

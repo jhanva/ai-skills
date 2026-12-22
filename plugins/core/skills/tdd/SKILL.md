@@ -1,8 +1,9 @@
 ---
 name: tdd
 description: >
-  Aplica RED-GREEN-REFACTOR a cambios de comportamiento comprobables.
-  Usar al implementar features o bugs con una suite viable; no para docs, exploracion o cambios puramente mecanicos.
+  Aplica RED-GREEN-REFACTOR a cambios de comportamiento comprobables. Usar al implementar
+  una feature o corregir un bug con una suite viable. No para docs, exploracion ni cambios
+  puramente mecanicos.
 argument-hint: "[que se va a implementar]"
 ---
 

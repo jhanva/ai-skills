@@ -1,8 +1,9 @@
 ---
 name: verify
 description: >
-  Exige evidencia fresca y proporcional antes de afirmar exito.
-  Usar al cerrar tareas, reportar tests, confirmar fixes, preparar commits o responder solicitudes de verificacion.
+  Exige evidencia fresca y proporcional antes de afirmar exito. Usar antes de declarar algo
+  terminado o arreglado, reportar tests, preparar un commit o cuando piden verificar o
+  comprobar que funciona.
 argument-hint: "[que verificar]"
 ---
 

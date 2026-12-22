@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $bitmap-safety para revisar seguridad de memoria y threading en bitmaps Android."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true
