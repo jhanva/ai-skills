@@ -1,19 +1,15 @@
 ---
 name: image-algo
 description: >
-  Disena y valida algoritmos de imagen: hashing, similitud, clustering, calidad y deteccion.
-  Usar para comparar imagenes, detectar duplicados o definir metricas y complejidad on-device.
+  Disena y valida algoritmos de imagen: hashing perceptual, similitud, clustering, calidad y
+  deteccion. Usar para comparar fotos, hallar duplicados o fijar metricas y complejidad
+  on-device. No para modelos ML.
 argument-hint: "[descripcion del problema]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
-  - WebFetch
-  - WebSearch
 ---
 
 # Image Algo — Diseño de algoritmos de imagen

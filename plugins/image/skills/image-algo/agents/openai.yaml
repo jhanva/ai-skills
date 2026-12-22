@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $image-algo para diseñar hashing, similarity o clustering de imágenes."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

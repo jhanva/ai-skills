@@ -1,10 +1,9 @@
 ---
 name: execute
 description: >
-  Ejecuta un plan aprobado por tareas, con verificacion de cumplimiento y calidad.
-  Usar cuando existe un plan y el usuario pide implementarlo.
+  Ejecuta un plan de implementacion aprobado, tarea por tarea y con revision. Usar solo
+  cuando ya existe el plan y el usuario pide implementarlo. No para escribir el plan.
 argument-hint: "[ruta al plan]"
-disable-model-invocation: true
 ---
 
 # Execute - Ejecucion de planes

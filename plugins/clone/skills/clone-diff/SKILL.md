@@ -1,17 +1,13 @@
 ---
 name: clone-diff
 description: >
-  Mide la paridad del clon con el original y da un veredicto. Usar para saber
-  cuanto le falta al clon.
+  Mide la paridad del clon contra las capturas del original y da un veredicto. Usar al
+  preguntar cuanto le falta al clon. No para diffs de codigo ni de git.
 argument-hint: "[ruta a clone/]"
-disable-model-invocation: true
 allowed-tools:
   - Read
-  - Write
   - Glob
   - Grep
-  - Bash(python:*)
-  - Bash(python3:*)
 ---
 
 # Clone Diff — Paridad con evidencia

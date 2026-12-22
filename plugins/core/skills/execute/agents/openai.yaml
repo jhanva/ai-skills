@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $execute para implementar un plan existente tarea por tarea con verificación."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

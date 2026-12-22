@@ -1,10 +1,10 @@
 ---
 name: ui-tokens
 description: >
-  Convierte un MASTER.md aprobado en tokens y tema Compose, CSS o Tailwind con pruebas de contraste.
-  Usar para generar tokens, themes o materializar un design system.
+  Convierte un MASTER.md aprobado en tokens y tema Compose, CSS o Tailwind con pruebas de
+  contraste. Usar para generar el theme o materializar un design system ya definido. No para
+  decidir estilo ni paleta.
 argument-hint: "[ruta a MASTER.md o nombre de proyecto] [--stack compose|web]"
-disable-model-invocation: true
 ---
 
 # UI Tokens — Del sistema de diseno al codigo

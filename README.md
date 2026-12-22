@@ -4,10 +4,10 @@
 
 Marketplace de plugins para desarrollo asistido por IA: skills, agentes y hooks que imponen flujos disciplinados (diseno antes de codear, TDD, debugging con causa raiz, verificacion con evidencia).
 
-**28 skills en 6 plugins. Un catalogo, dos runtimes: Claude Code y Codex.**
+**29 skills en 6 plugins. Un catalogo, dos runtimes: Claude Code y Codex.**
 
 [![Plugins](https://img.shields.io/badge/plugins-6-0ea5e9?style=for-the-badge)](#plugins)
-[![Skills](https://img.shields.io/badge/skills-28-84cc16?style=for-the-badge)](#skills)
+[![Skills](https://img.shields.io/badge/skills-29-84cc16?style=for-the-badge)](#skills)
 [![Codex Agents](https://img.shields.io/badge/codex%20agents-5-8b5cf6?style=for-the-badge)](#agentes)
 [![Hooks](https://img.shields.io/badge/hooks-codex%20%2B%20claude-f97316?style=for-the-badge)](#hooks)
 
@@ -34,6 +34,7 @@ Listo. Ya tienes `/core:brainstorm`, `/core:plan`, `/core:tdd`, `/core:debug`, `
 - [Como funciona](#como-funciona)
 - [Plugins](#plugins)
 - [Instalacion](#instalacion)
+  - [Instalacion global portable](./docs/global-install.md)
   - [Claude Code](#claude-code)
   - [Codex](#codex)
   - [Otros agentes](#otros-agentes)
@@ -65,7 +66,7 @@ Cada skill existe **una sola vez** y sirve a ambos runtimes:
 - Codex lee el mismo `SKILL.md` y toma la politica de invocacion de `agents/openai.yaml` (`allow_implicit_invocation`).
 - Los `SKILL.md` usan enlaces relativos para sus recursos, de modo que la misma instruccion sea portable entre runtimes.
 
-Al instalar un plugin, sus skills quedan **namespaced** con el nombre del plugin para evitar colisiones con otros plugins: la skill `tdd` del plugin `core` se invoca como `/core:tdd`. Las skills contextuales (`tdd`, `debug`, `verify`, `codegraph`) pueden activarse solas; `optimize` es una auditoria explicita para no cargar contexto permanente.
+Al instalar un plugin, sus skills quedan **namespaced** con el nombre del plugin para evitar colisiones con otros plugins: la skill `tdd` del plugin `core` se invoca como `/core:tdd`. Todas las skills pueden activarse solas cuando su `description` coincide con la tarea, y tambien invocarse a mano. La activacion no concede permisos para acciones que requieren autorizacion.
 
 Cada plugin declara una `version`. Solo recibes cambios cuando esa version sube en `main`, asi que una actualizacion nunca te cambia el comportamiento sin que lo pidas con `/plugin update`.
 
@@ -73,7 +74,7 @@ Cada plugin declara una `version`. Solo recibes cambios cuando esa version sube 
 
 | Plugin | Para que | Skills | Extras |
 |---|---|---|---|
-| **`core`** | Cualquier proyecto. El flujo completo de desarrollo | `optimize`, `brainstorm`, `plan`, `tdd`, `debug`, `verify`, `execute`, `review`, `parallel`, `secure`, `codegraph`, `humanize` | Agentes `prompt-artist`, `reviewer`, `security-auditor`; hooks `session-context` y `block-env-access`; suite de evals |
+| **`core`** | Cualquier proyecto. El flujo completo de desarrollo | `optimize`, `brainstorm`, `plan`, `tdd`, `debug`, `verify`, `execute`, `orchestrate`, `review`, `parallel`, `secure`, `codegraph`, `humanize` | Agentes `prompt-artist`, `reviewer`, `security-auditor`; hooks `session-context` y `block-env-access`; suite de evals |
 | **`android`** | Apps Android con Clean Architecture, Room o ML on-device | `android-arch`, `bitmap-safety`, `room-audit`, `ml-ondevice` | — |
 | **`image`** | Features de procesamiento de imagen (hashing, similitud, pipelines) | `image-algo`, `image-pipeline` | — |
 | **`design`** | Interfaces con criterio: sistema de diseno por modo de superficie, auditoria de UI y tokens para Jetpack Compose y web | `design-system`, `ui-review`, `ui-tokens` | Agente `ui-reviewer`; catalogo CSV (estilos, paletas con contraste validado, tipografia, guias UX con criterio WCAG y de composicion, motion, reglas por stack), buscador `search.py` y detector determinista `detect.py` con hook PostToolUse, todo sin dependencias |
@@ -83,6 +84,9 @@ Cada plugin declara una `version`. Solo recibes cambios cuando esa version sube 
 Instala `core` siempre; el resto segun el proyecto. Los plugins son independientes entre si: `android` no requiere `image`, aunque `ml-ondevice` suele encadenarse con `image-pipeline`.
 
 ## Instalacion
+
+Para instalar en el scope personal de una maquina, sin duplicar skills, seguir
+[`docs/global-install.md`](./docs/global-install.md).
 
 ### Claude Code
 
@@ -227,68 +231,66 @@ Los nombres de las tablas son los cortos; con el plugin instalado se invocan com
 
 **Activacion:**
 
-- **Contextual + explicita** — el runtime la activa solo cuando detecta la situacion (un bug, codigo nuevo, una afirmacion de exito), y ademas se puede invocar a mano.
-- **Explicita** — solo se ejecuta cuando la invocas por nombre.
-- **Siempre activa** — se carga como contexto base; no aparece en el menu.
+- **Contextual + explicita** — el runtime puede activarla cuando detecta la situacion descrita, y ademas se puede invocar a mano. Es la politica de las 29 skills.
 
 ### `core` — desarrollo general
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`optimize`](./plugins/core/skills/optimize/SKILL.md) | Explicita | Auditoria de contexto, latencia, costo y delegacion innecesaria |
-| [`brainstorm`](./plugins/core/skills/brainstorm/SKILL.md) | Explicita | Diseno antes de implementar: preguntas una a una, 2-3 enfoques con tradeoffs, spec escrita y auto-revisada |
-| [`plan`](./plugins/core/skills/plan/SKILL.md) | Explicita | Convierte una spec aprobada en tareas de 2-5 minutos con codigo real, comandos y output esperado. Cero placeholders |
+| [`optimize`](./plugins/core/skills/optimize/SKILL.md) | Contextual + explicita | Auditoria de contexto, latencia, costo y delegacion innecesaria |
+| [`brainstorm`](./plugins/core/skills/brainstorm/SKILL.md) | Contextual + explicita | Diseno antes de implementar: preguntas una a una, 2-3 enfoques con tradeoffs, spec escrita y auto-revisada |
+| [`plan`](./plugins/core/skills/plan/SKILL.md) | Contextual + explicita | Convierte una spec aprobada en tareas de 2-5 minutos con codigo real, comandos y output esperado. Cero placeholders |
 | [`tdd`](./plugins/core/skills/tdd/SKILL.md) | Contextual + explicita | RED-GREEN-REFACTOR para cambios de comportamiento comprobables; fallback verificable cuando no hay harness viable |
 | [`debug`](./plugins/core/skills/debug/SKILL.md) | Contextual + explicita | Debugging en 4 fases con rastreo de causa raiz; regla de los 3 intentos |
 | [`verify`](./plugins/core/skills/verify/SKILL.md) | Contextual + explicita | Ninguna afirmacion de exito sin ejecutar la verificacion y leer el output |
-| [`execute`](./plugins/core/skills/execute/SKILL.md) | Explicita | Ejecuta un plan por dependencias, con especialistas opcionales, fallback local y revision de spec/calidad |
+| [`execute`](./plugins/core/skills/execute/SKILL.md) | Contextual + explicita | Ejecuta un plan por dependencias, con especialistas opcionales, fallback local y revision de spec/calidad |
 | [`orchestrate`](./plugins/core/skills/orchestrate/SKILL.md) | Contextual + explicita | Coordina manager y workers con routing por riesgo, contratos acotados, resultados estructurados y escalamiento limitado |
-| [`review`](./plugins/core/skills/review/SKILL.md) | Explicita | Code review con severidades (critico / importante / menor) y manejo de feedback sin sycophancy |
-| [`parallel`](./plugins/core/skills/parallel/SKILL.md) | Explicita | Despacha agentes en paralelo para problemas independientes entre si |
-| [`secure`](./plugins/core/skills/secure/SKILL.md) | Explicita | Analisis de seguridad: secrets, injection, auth, crypto, infra. Modo `quick` (solo diff) o `full` (proyecto). Incluye `scan-secrets.py` sin dependencias |
+| [`review`](./plugins/core/skills/review/SKILL.md) | Contextual + explicita | Code review con severidades (critico / importante / menor) y manejo de feedback sin sycophancy |
+| [`parallel`](./plugins/core/skills/parallel/SKILL.md) | Contextual + explicita | Despacha agentes en paralelo para problemas independientes entre si |
+| [`secure`](./plugins/core/skills/secure/SKILL.md) | Contextual + explicita | Analisis de seguridad: secrets, injection, auth, crypto, infra. Modo `quick` (solo diff) o `full` (proyecto). Incluye `scan-secrets.py` sin dependencias |
 | [`codegraph`](./plugins/core/skills/codegraph/SKILL.md) | Contextual + explicita | Knowledge graph del proyecto: extraccion deterministica (Python via `ast`, 16 lenguajes via regex), comunidades, tags de confianza, y `query`/`path`/`explain` sin releer codigo. Zero deps, incremental, `codegraph-out/` committeable |
-| [`humanize`](./plugins/core/skills/humanize/SKILL.md) | Explicita | Diagnostico (`review`) y reescritura (`rewrite`) de texto generado por IA, en espanol e ingles |
+| [`humanize`](./plugins/core/skills/humanize/SKILL.md) | Contextual + explicita | Diagnostico (`review`) y reescritura (`rewrite`) de texto generado por IA, en espanol e ingles |
 
 ### `android`
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`android-arch`](./plugins/android/skills/android-arch/SKILL.md) | Explicita | Valida boundaries de Clean Architecture (domain / data / presentation) |
-| [`bitmap-safety`](./plugins/android/skills/bitmap-safety/SKILL.md) | Explicita | Audita pipelines de imagen: memoria, threading, manejo de errores |
-| [`room-audit`](./plugins/android/skills/room-audit/SKILL.md) | Explicita | Audita seguridad de datos con Room: migraciones, schema, data safety |
-| [`ml-ondevice`](./plugins/android/skills/ml-ondevice/SKILL.md) | Explicita | Integracion de modelos ML on-device: seleccion de framework y runtime |
+| [`android-arch`](./plugins/android/skills/android-arch/SKILL.md) | Contextual + explicita | Valida boundaries de Clean Architecture (domain / data / presentation) |
+| [`bitmap-safety`](./plugins/android/skills/bitmap-safety/SKILL.md) | Contextual + explicita | Audita pipelines de imagen: memoria, threading, manejo de errores |
+| [`room-audit`](./plugins/android/skills/room-audit/SKILL.md) | Contextual + explicita | Audita seguridad de datos con Room: migraciones, schema, data safety |
+| [`ml-ondevice`](./plugins/android/skills/ml-ondevice/SKILL.md) | Contextual + explicita | Integracion de modelos ML on-device: seleccion de framework y runtime |
 
 ### `image`
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`image-algo`](./plugins/image/skills/image-algo/SKILL.md) | Explicita | Diseno de algoritmos de imagen: hashing perceptual, similitud, clustering |
-| [`image-pipeline`](./plugins/image/skills/image-pipeline/SKILL.md) | Explicita | Arquitectura de pipelines multi-paso: stages, memoria, concurrencia, errores, cache |
+| [`image-algo`](./plugins/image/skills/image-algo/SKILL.md) | Contextual + explicita | Diseno de algoritmos de imagen: hashing perceptual, similitud, clustering |
+| [`image-pipeline`](./plugins/image/skills/image-pipeline/SKILL.md) | Contextual + explicita | Arquitectura de pipelines multi-paso: stages, memoria, concurrencia, errores, cache |
 
 ### `design`
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`design-system`](./plugins/design/skills/design-system/SKILL.md) | Explicita | Design Read en una linea, modo por superficie (persuadir / operar / leer / experimentar), estilo, paleta, tipografia, espaciado, motion y reglas de stack desde el catalogo; persiste `PRODUCT.md` (verdad del producto, nunca se sobreescribe), `MASTER.md` (look) y overrides por pantalla |
-| [`ui-review`](./plugins/design/skills/ui-review/SKILL.md) | Explicita | Auditoria de solo lectura: primero el detector determinista (`detect.py`), despues el agente para lo que un regex no ve (contraste efectivo, orden de lectura, estados, composicion segun el modo). Reporte con severidades y `archivo:linea` |
-| [`ui-tokens`](./plugins/design/skills/ui-tokens/SKILL.md) | Explicita | Traduce `MASTER.md` a codigo: `Theme.kt`/`Color.kt`/`Type.kt` en Compose o `tokens.css` + tema Tailwind en web, con test de contraste primero (`/tdd`) |
+| [`design-system`](./plugins/design/skills/design-system/SKILL.md) | Contextual + explicita | Design Read en una linea, modo por superficie (persuadir / operar / leer / experimentar), estilo, paleta, tipografia, espaciado, motion y reglas de stack desde el catalogo; persiste `PRODUCT.md` (verdad del producto, nunca se sobreescribe), `MASTER.md` (look) y overrides por pantalla |
+| [`ui-review`](./plugins/design/skills/ui-review/SKILL.md) | Contextual + explicita | Auditoria de solo lectura: primero el detector determinista (`detect.py`), despues el agente para lo que un regex no ve (contraste efectivo, orden de lectura, estados, composicion segun el modo). Reporte con severidades y `archivo:linea` |
+| [`ui-tokens`](./plugins/design/skills/ui-tokens/SKILL.md) | Contextual + explicita | Traduce `MASTER.md` a codigo: `Theme.kt`/`Color.kt`/`Type.kt` en Compose o `tokens.css` + tema Tailwind en web, con test de contraste primero (`/tdd`) |
 
 ### `repo-ops`
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`git-identity`](./plugins/repo-ops/skills/git-identity/SKILL.md) | Explicita | Auditoria y setup de identidades git separadas (4 capas: `includeIf`, shell guards, pre-commit, SSH). Soporta mismo host con aliases SSH |
-| [`windows-symlink`](./plugins/repo-ops/skills/windows-symlink/SKILL.md) | Explicita | Audita, habilita y repara soporte de symlinks en Windows (Developer Mode, `core.symlinks`, recuperacion de checkouts) |
-| [`browser-control`](./plugins/repo-ops/skills/browser-control/SKILL.md) | Explicita | Control del Chrome real del usuario via CDP: navegacion, screenshots, clicks, teclado, JS, tabs. Un WebSocket, sin frameworks; helpers Python autocontenidos |
+| [`git-identity`](./plugins/repo-ops/skills/git-identity/SKILL.md) | Contextual + explicita | Auditoria y setup de identidades git separadas (4 capas: `includeIf`, shell guards, pre-commit, SSH). Soporta mismo host con aliases SSH |
+| [`windows-symlink`](./plugins/repo-ops/skills/windows-symlink/SKILL.md) | Contextual + explicita | Audita, habilita y repara soporte de symlinks en Windows (Developer Mode, `core.symlinks`, recuperacion de checkouts) |
+| [`browser-control`](./plugins/repo-ops/skills/browser-control/SKILL.md) | Contextual + explicita | Control del Chrome real del usuario via CDP: navegacion, screenshots, clicks, teclado, JS, tabs. Un WebSocket, sin frameworks; helpers Python autocontenidos |
 
 ### `clone`
 
 | Skill | Activacion | Proposito |
 |---|---|---|
-| [`clone-recon`](./plugins/clone/skills/clone-recon/SKILL.md) | Explicita | Desarma una app Android o Windows instalada: captura screenshot y arbol de UI por pantalla y arma flujos, modelo de datos y matriz de features |
-| [`clone-arch`](./plugins/clone/skills/clone-arch/SKILL.md) | Explicita | Elige el stack con una matriz ponderada, define el esquema y el orden de construccion |
-| [`clone-build`](./plugins/clone/skills/clone-build/SKILL.md) | Explicita | Construye pantalla por pantalla y compara cada una contra el original como definicion de terminado |
-| [`clone-diff`](./plugins/clone/skills/clone-diff/SKILL.md) | Explicita | Feature score, score de arbol de UI por pantalla, pasos por flujo y veredicto (incompleto, usable, completo) |
+| [`clone-recon`](./plugins/clone/skills/clone-recon/SKILL.md) | Contextual + explicita | Desarma una app Android o Windows instalada: captura screenshot y arbol de UI por pantalla y arma flujos, modelo de datos y matriz de features |
+| [`clone-arch`](./plugins/clone/skills/clone-arch/SKILL.md) | Contextual + explicita | Elige el stack con una matriz ponderada, define el esquema y el orden de construccion |
+| [`clone-build`](./plugins/clone/skills/clone-build/SKILL.md) | Contextual + explicita | Construye pantalla por pantalla y compara cada una contra el original como definicion de terminado |
+| [`clone-diff`](./plugins/clone/skills/clone-diff/SKILL.md) | Contextual + explicita | Feature score, score de arbol de UI por pantalla, pasos por flujo y veredicto (incompleto, usable, completo) |
 
 ## Agentes
 
@@ -442,9 +444,10 @@ plugins/
 tests/                              validacion de manifests, layout de skills, hooks y scanner
 docs/architecture.md                fuente unica, desarrollo vivo y presupuesto de contexto
 docs/model-selection.md             criterio y pins de agentes Codex
+docs/global-install.md              instalacion global portable, seguridad y duplicados
 docs/repo-workflow.md               gitflow, versiones y checklist de PR
 AGENTS.md                           reglas concisas de trabajo del repo
-CLAUDE.md                           catalogo y flujo para Claude Code
+CLAUDE.md                           adaptador de contexto para Claude Code
 ```
 
 ## Contribuir
@@ -455,12 +458,12 @@ Las reglas completas estan en [`AGENTS.md`](./AGENTS.md). Resumen operativo:
 
 1. Crear `plugins/<plugin>/skills/<nombre>/SKILL.md` con frontmatter:
    - `name` igual al directorio, `description` que diga **cuando** usarla.
-   - `disable-model-invocation: true` si solo se invoca a mano; `user-invocable: false` si es siempre activa.
-2. Crear `agents/openai.yaml` en la skill con `allow_implicit_invocation` coherente con el frontmatter (`false` para las de invocacion manual).
+   - Sin `disable-model-invocation: true`: las skills se activan de forma automatica, asi que la `description` debe acotar cuando aplica.
+2. Crear `agents/openai.yaml` en la skill con `allow_implicit_invocation: true`.
 3. Mantener `SKILL.md` por debajo de 500 lineas; anexos a `references/`, scripts a `scripts/`.
 4. Referenciar archivos propios con enlaces relativos al directorio de la skill, nunca con rutas de una instalacion concreta.
 5. Subir `version` en `plugins/<plugin>/.claude-plugin/plugin.json`, `plugins/<plugin>/plugin.json` y en la entrada del marketplace de Claude Code. El catalogo Codex toma la version del manifest portable.
-6. Actualizar las tablas de este README y de `CLAUDE.md`.
+6. Actualizar las tablas de este README.
 
 ### Verificar antes de abrir PR
 
@@ -478,7 +481,7 @@ claude --plugin-dir ./plugins/<plugin>
 
 ### Evals: medir si las skills se activan
 
-`plugins/core/evals/` contiene casos positivos para skills contextuales y explicitas, casos negativos contra sobreactivacion y un caso de fallback sin subagentes. Cada caso usa `prompt.md` y uno o mas `graders/*.md` sobre invocacion o resultado.
+`plugins/core/evals/` contiene casos positivos de activacion e invocacion por nombre, casos negativos contra sobreactivacion y un caso de fallback sin subagentes. Cada caso usa `prompt.md` y uno o mas `graders/*.md` sobre invocacion o resultado.
 
 ```bash
 cd plugins/core

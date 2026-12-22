@@ -1,9 +1,9 @@
 ---
 name: optimize
 description: >
-  Audita un flujo de trabajo para reducir contexto, latencia, costo y delegacion innecesaria.
-  Usar cuando el usuario pide optimizar el trabajo del agente o diagnosticar consumo excesivo.
-disable-model-invocation: true
+  Audita como trabaja el agente para bajar contexto, latencia, costo y delegacion
+  innecesaria. Usar ante consumo excesivo de tokens o sesiones lentas. No para optimizar el
+  rendimiento del codigo de una aplicacion.
 ---
 
 # Optimize - Eficiencia de trabajo

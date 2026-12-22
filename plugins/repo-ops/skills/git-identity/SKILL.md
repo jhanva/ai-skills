@@ -1,16 +1,13 @@
 ---
 name: git-identity
 description: >
-  Audita y configura identidades Git separadas por directorio, host, CLI y
-  SSH key en macOS, Linux o Windows. Valida includeIf, shell guards,
-  pre-commit hooks y SSH config. Soporta hosts distintos y mismo host con
-  aliases SSH. Modos: audit (read-only), setup.
-disable-model-invocation: true
+  Audita y configura identidades Git separadas por directorio, host, CLI y clave SSH. Usar
+  cuando piden separar cuentas personal y trabajo o un commit o push sale con la cuenta
+  equivocada. Audita por defecto.
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Bash
 ---
 
 # Git Identity — Auditoria y configuracion de identidades Git separadas
@@ -23,6 +20,9 @@ allowed-tools:
 - Si el prompt menciona `setup`, ejecutar el flujo de configuracion.
 - `audit` es read-only.
 - `setup` modifica archivos fuera del repo como `~/.gitconfig`, `~/.ssh/config`, perfiles de shell y hooks globales. Antes de escribir cualquier archivo fuera del workspace, explica que vas a tocar y pide confirmacion del usuario.
+
+La activacion automatica siempre arranca en `audit`. Solo pasar a `setup` si el usuario pidio
+cambiar la configuracion.
 
 ## Objetivo
 

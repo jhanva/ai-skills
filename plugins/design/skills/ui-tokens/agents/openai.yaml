@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $ui-tokens para generar el theme de Compose o los tokens CSS desde MASTER.md."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

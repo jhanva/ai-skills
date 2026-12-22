@@ -1,16 +1,14 @@
 ---
 name: image-pipeline
 description: >
-  Disena pipelines de imagen multi-paso en Android: memoria, concurrencia, progreso, errores y cache.
-  Usar para batch processing o flujos scan-load-process-store-display.
+  Disena pipelines de imagen multi-paso en Android: memoria, concurrencia, progreso, errores
+  y cache. Usar para procesar lotes o flujos scan-load-process-store-display. No para
+  auditar crashes.
 argument-hint: "[descripcion del pipeline]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
 ---
 

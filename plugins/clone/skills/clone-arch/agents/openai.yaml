@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $clone-arch para elegir el stack, el esquema de datos y el orden de construccion a partir de clone/recon.md."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

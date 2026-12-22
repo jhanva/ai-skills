@@ -4,4 +4,4 @@ interface:
   default_prompt: "Usa $image-pipeline para estructurar un pipeline de procesamiento de imágenes."
 
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

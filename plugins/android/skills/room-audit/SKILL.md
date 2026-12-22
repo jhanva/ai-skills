@@ -1,20 +1,15 @@
 ---
 name: room-audit
 description: >
-  Audita bases de datos Room en proyectos Android. Verifica exportSchema,
-  tests de migracion, type converters fragiles, indices faltantes,
-  FK cascades, y transaction boundaries.
-  Usar cuando: el usuario dice "room audit", "database", "migracion", "schema", o antes de releases con cambios de DB.
+  Audita Room en Android: exportSchema, migraciones y sus tests, type converters, indices,
+  FK cascades y transacciones. Usar al cambiar entidades, DAOs o la version del schema, o
+  antes de un release con cambios de DB.
 argument-hint: "[ruta al proyecto Android]"
-disable-model-invocation: true
 allowed-tools:
   - Read
   - Grep
   - Glob
-  - Agent
-  - Bash(find:*)
   - Bash(wc:*)
-  - Bash(git diff:*)
 ---
 
 # Room Audit — Auditoria de seguridad de datos

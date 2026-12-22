@@ -1,10 +1,10 @@
 ---
 name: review
 description: >
-  Revisa cambios con severidades, evidencia y evaluacion tecnica del feedback.
-  Usar al terminar una feature, antes de merge o al recibir comentarios de revision.
+  Code review de cambios con severidades y evidencia, y evaluacion del feedback recibido.
+  Usar para revisar un diff, rama o PR, antes de un merge o al responder comentarios. No
+  para auditar seguridad.
 argument-hint: "[SHA base o descripcion]"
-disable-model-invocation: true
 ---
 
 # Review - Revision estructurada

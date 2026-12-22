@@ -31,6 +31,9 @@ python scripts/link-user-skills.py --plugin core
 python scripts/link-user-skills.py --status
 ```
 
+La guia para el scope personal de cada runtime esta en
+[global-install.md](global-install.md).
+
 En Windows se requiere Developer Mode o una terminal elevada para crear symlinks.
 Si esa politica no se puede cambiar, `--junction` crea junctions de directorio vivas de forma
 explicita. El script no cambia configuracion del sistema.
