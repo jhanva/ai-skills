@@ -1,8 +1,8 @@
 ---
 name: image-studio
 description: >
-  Maneja la app Image Studio sin abrir su ventana: quitar fondos, recortar, cambiar colores y
-  tamano, semitonos para DTF, vectorizar y exportar el PNG. Usar cuando piden preparar, limpiar o
+  Maneja la app Image Studio sin abrir su ventana: mejorar calidad, quitar fondos, recortar,
+  cambiar colores y tamano, semitonos para DTF, vectorizar y exportar el PNG. Usar cuando piden preparar, limpiar o
   editar una imagen o diseno para imprimir. No para disenar algoritmos ni generar imagenes.
 argument-hint: "[ruta de la imagen y que se quiere lograr]"
 ---
@@ -38,7 +38,8 @@ Ejecutable instalado en Windows:
 ```
 
 Debe responder un JSON con `version` 0.16.0 o superior. Si `opciones` no existe, la app instalada es
-anterior: pedir que la actualicen. Dentro del repositorio de la app tambien sirve
+anterior: pedir que la actualicen. Para mejorar la calidad, `opciones` debe listar el paso
+`mejorar`. Dentro del repositorio de la app tambien sirve
 `.\.venv\Scripts\python.exe -X utf8 -m image_studio`.
 
 `opciones` es la fuente de verdad de pasos, ajustes, rangos y presets, incluidos los propios de la

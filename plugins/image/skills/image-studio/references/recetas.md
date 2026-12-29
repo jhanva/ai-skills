@@ -28,6 +28,7 @@ convierten en puntos solidos: semitonos.
 | Una tinta con punteado propio | 5 |
 | Logotipo pequeno, pixelado o con ruido de JPG | 6 |
 | Solo editar, sin preparar impresion | 7 |
+| Pequena, borrosa o con ruido de compresion | 8 |
 
 ### 1. Quitar el fondo y exportar solido
 
@@ -107,6 +108,20 @@ bordado. No sirve para fotos.
 `quitar_tablero` falla si no hay un tablero dibujado: usarlo solo cuando `inspeccionar` lo indique.
 Para recortar a una medida, agregar `"medida": {"ancho": 10, "alto": 15, "unidad": "cm"}`: la zona se
 ajusta a esa proporcion sin deformar.
+
+### 8. Mejorar la calidad
+
+```json
+"pasos": [{"paso": "mejorar", "tipo": "dibujo", "intensidad": "media", "escala": 2}],
+"salida": {"modo": "imagen"}
+```
+
+`tipo`: `dibujo` para ilustraciones y logotipos, `foto` para fotografias. `intensidad`: `suave`,
+`media` o `fuerte` (por defecto); cuanto mas fuerte, mas se reconstruye y mas puede alejarse del
+original. Mirar caras, texto y detalles finos; si cambiaron, bajar la intensidad.
+
+Para el tamano, una sola opcion: `escala` 2 o 4, `ancho` o `alto` en px; sin ninguna, el original.
+No cambia los DPI. Ponerlo antes de los demas pasos. La primera vez descarga el modelo.
 
 ## Ancho real del diseno
 

@@ -34,7 +34,7 @@ En PowerShell 5.1, escribir la receta con `Set-Content -Encoding UTF8`: los pres
 
 ## Avisos del informe
 
-- **Resolucion baja**: la imagen no tiene pixeles para ese ancho. Decir el ancho maximo razonable
+- **Resolucion baja**: la imagen no tiene pixeles para ese ancho; ofrecer el paso `mejorar`. Decir el ancho maximo razonable
   (`ancho_px / 150 * 2,54` cm) y ofrecerlo; en un logotipo, vectorizar.
 - **Trazos o huecos finos**: pueden no imprimirse o cerrarse. Agrandar el diseno o avisar.
 - **Revisar el recorte**: el modelo dudo. Mirar el borde con `detalles` antes de pedir aprobacion.

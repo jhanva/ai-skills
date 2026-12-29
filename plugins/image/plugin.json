@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "image",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Algoritmos y pipelines de procesamiento de imagen, y manejo de la app Image Studio"
 }
